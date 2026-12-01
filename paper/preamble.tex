@@ -1,4 +1,5 @@
 \documentclass{article}
+\usepackage[margin=1in, headheight=19pt]{geometry}
 \usepackage{blindtext}
 
 %%% FONTS %%%
@@ -11,25 +12,18 @@
 
 \usepackage{glossaries}
 
-%%% DRAFT watermark %%%
+%%% DRAFT watermark (draftwatermark v3.x uses 0.25\paperwidth default font; use scale=1.0) %%%
 \usepackage{draftwatermark}
 \SetWatermarkText{DRAFT}
-\SetWatermarkScale{5.1}
-\SetWatermarkLightness{0.8}
+\SetWatermarkScale{1.0}
+\SetWatermarkLightness{0.85}
 
-\usepackage{xcolor} % \textcolor{red}{text} will be red for notes
+\usepackage[table]{xcolor} % \textcolor{red}{text} will be red for notes
 \definecolor{lightgray}{gray}{0.6}
 \definecolor{medgray}{gray}{0.4}
-
-\usepackage{hyperref}
-\hypersetup{
-	colorlinks=true,
-	urlcolor= blue,
-	citecolor=blue,
-	linkcolor= blue,
-	% bookmarks=true,
-	% bookmarksopen=false,
-}
+\definecolor{myblue}{HTML}{4285F4} % accent & table cells
+\definecolor{mygrey}{RGB}{128,128,128}
+\definecolor{whitesmoke}{RGB}{245,245,245}
 
 % for inserting images in line
 \usepackage{graphicx}
@@ -41,14 +35,10 @@
 \usepackage{comment} % allows block comments
 
 \usepackage{ragged2e} % use flush and justify for text blocks
-\usepackage{csquotes} % use \displayquote{} in the doc
 
-%%% GRAPHICS  AND CODE BLOCKS %%%
+%%% GRAPHICS AND CODE BLOCKS %%%
 \usepackage[listings, minted]{tcolorbox}
-\usepackage{xcolor,colortbl}
-\definecolor{myblue}{RGB}{0,163,243}
-\definecolor{mygrey}{RGB}{128,128,128}
-\definecolor{whitesmoke}{RGB}{245,245,245}
+\usepackage{csquotes} % load after tcolorbox/fvextra; provides \displayquote{}
 \newtcolorbox[auto counter, number within=section]{mybox}[2][]{
 	colbacktitle=mygrey,
 	colback=whitesmoke,
@@ -61,16 +51,14 @@
 
 %\usepackage[verbose]{wrapfig} % wrap text around image
 
-\definecolor{myblue}{HTML}{4285F4} % color table cells
-
 \usepackage[tablegrid]{vhistory} % version history package
 
 % Headers and footers
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{Secure Network Authentication with Kerberos and OpenLDAP}
-\lfoot{\tiny{September 29, 2021}}
+\lhead{\mytitle}
+\lfoot{\tiny{\today}}
 \rfoot{\tiny{version: \vhCurrentVersion}}
 
 % Code to add paragraph numbers and titles
@@ -82,3 +70,15 @@
 	{\ifptitle{\textbf{[{#1}]}}\fi}}
 \ptitletrue  % comment this line to hide paragraph titles
 \pnumbertrue  % comment this line to hide paragraph numbers
+
+% Load hyperref near the end of the preamble
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{hyperref}
+\hypersetup{
+	colorlinks=true,
+	urlcolor=blue,
+	citecolor=blue,
+	linkcolor=blue,
+	% bookmarks=true,
+	% bookmarksopen=false,
+}

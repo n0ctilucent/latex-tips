@@ -1,0 +1,279 @@
+% !TeX root = whitepaper.tex
+% !TeX program = pdflatex
+% https://orcid.org/0000-0003-4586-8500
+% Standard Two-Column Research White Paper Template (Bitsmasher Lab / n0ctilucent)
+% Build: latexmk -pdf -interaction=nonstopmode whitepaper.tex
+
+\documentclass[10pt, twocolumn, letterpaper]{article}
+
+%%% PAGE GEOMETRY %%%
+\usepackage[
+    top=0.85in,
+    bottom=0.85in,
+    left=0.72in,
+    right=0.72in,
+    columnsep=0.25in,
+    headheight=19pt,
+    headsep=14pt,
+    footskip=24pt
+]{geometry}
+\raggedbottom
+
+%%% FONTS & MICROTYPOGRAPHY %%%
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+%%% MATH, TABLES & LISTS %%%
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{balance}
+
+%%% GRAPHICS, COLORS & DIAGRAMS %%%
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, calc}
+
+% House color palette
+\definecolor{lightgray}{gray}{0.6}
+\definecolor{medgray}{gray}{0.4}
+\definecolor{myblue}{HTML}{4285F4}
+\definecolor{darkblue}{HTML}{1A4D8F}
+\definecolor{mygrey}{RGB}{128,128,128}
+\definecolor{whitesmoke}{RGB}{245,245,245}
+\definecolor{codegreen}{RGB}{34,120,60}
+\definecolor{codepurple}{RGB}{128,45,145}
+\definecolor{codeorange}{RGB}{180,85,15}
+
+%%% DRAFT WATERMARK (draftwatermark v3.x; pass [final] to disable) %%%
+\usepackage{draftwatermark}
+\SetWatermarkText{DRAFT}
+\SetWatermarkScale{1.0}
+\SetWatermarkLightness{0.88}
+
+%%% CODE BLOCKS (portable: no --shell-escape required) %%%
+\usepackage{listings}
+\usepackage[listings]{tcolorbox}
+
+% JSON language definition (avoid // comment rule so http:// URLs stay intact)
+\lstdefinelanguage{json}{
+    basicstyle=\ttfamily\scriptsize,
+    string=[s]{"}{"},
+    stringstyle=\color{codegreen},
+    literate=
+      *{0}{{{\color{codeorange}0}}}{1}
+       {1}{{{\color{codeorange}1}}}{1}
+       {2}{{{\color{codeorange}2}}}{1}
+       {3}{{{\color{codeorange}3}}}{1}
+       {4}{{{\color{codeorange}4}}}{1}
+       {5}{{{\color{codeorange}5}}}{1}
+       {6}{{{\color{codeorange}6}}}{1}
+       {7}{{{\color{codeorange}7}}}{1}
+       {8}{{{\color{codeorange}8}}}{1}
+       {9}{{{\color{codeorange}9}}}{1}
+       {:}{{{\color{darkblue}{:}}}}{1}
+       {,}{{{\color{darkblue}{,}}}}{1}
+       {\{}{{{\color{codepurple}{\{}}}}{1}
+       {\}}{{{\color{codepurple}{\}}}}}{1}
+       {[}{{{\color{codepurple}{[}}}}{1}
+       {]}{{{\color{codepurple}{]}}}}{1},
+}
+
+\lstset{
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    breakatwhitespace=true,
+    columns=flexible,
+    keepspaces=true,
+    showstringspaces=false,
+    tabsize=2,
+    frame=none,
+    xleftmargin=0pt,
+    xrightmargin=0pt,
+    aboveskip=2pt,
+    belowskip=2pt
+}
+
+\newtcolorbox{codebox}[2][]{
+    colback=whitesmoke,
+    colframe=mygrey!75!black,
+    colbacktitle=mygrey!85!black,
+    coltitle=white,
+    title={#2},
+    fonttitle=\ttfamily\footnotesize\bfseries,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=5pt,
+    right=5pt,
+    top=4pt,
+    bottom=4pt,
+    #1
+}
+
+%%% SECTION & CAPTION STYLING %%%
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{darkblue}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{black!85}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\small\bfseries\itshape\color{black!80}}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{4pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt minus 1pt}{3pt plus 1pt}
+\titlespacing*{\subsubsection}{0pt}{5pt plus 1pt minus 1pt}{2pt}
+
+\captionsetup{
+    font=footnotesize,
+    labelfont={bf,color=darkblue},
+    skip=5pt
+}
+
+%%% DOCUMENT METADATA (edit here) %%%
+\newcommand{\papertitle}{Title of the Research White Paper}
+\newcommand{\shorttitle}{Short Running Title}
+\newcommand{\paperlabel}{Bitsmasher Lab Technical White Paper}
+\newcommand{\paperauthors}{Author Name(s)}
+\newcommand{\paperdate}{\today}
+\newcommand{\paperstatus}{Working Draft (v1.0)}
+
+%%% HEADERS AND FOOTERS %%%
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\color{medgray}\shorttitle}
+\rhead{\footnotesize\color{medgray}\paperlabel}
+\lfoot{\footnotesize\color{medgray}\paperdate}
+\cfoot{\footnotesize\color{medgray}\thepage}
+\rfoot{\footnotesize\color{medgray}\paperstatus}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{lightgray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{lightgray}\leaders\hrule height \footrulewidth\hfill}}
+
+\fancypagestyle{firstpage}{
+    \fancyhf{}
+    \lfoot{\footnotesize\color{medgray}\paperdate}
+    \cfoot{\footnotesize\color{medgray}\thepage}
+    \rfoot{\footnotesize\color{medgray}\paperstatus}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+    \renewcommand{\footrule}{\hbox to\headwidth{\color{lightgray}\leaders\hrule height \footrulewidth\hfill}}
+}
+
+%%% HYPERLINKS (load near end of preamble) %%%
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue,
+    citecolor=blue,
+    linkcolor=darkblue,
+    pdftitle={\papertitle},
+    pdfauthor={\paperauthors},
+    pdfsubject={\paperlabel}
+}
+
+%%% HELPERS %%%
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\cpath}[1]{{\small\nolinkurl{#1}}}
+\emergencystretch=1.5em
+
+\setlist[itemize]{leftmargin=1.3em, itemsep=2pt, topsep=3pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=2pt, topsep=3pt, parsep=0pt}
+
+\begin{document}
+
+%%% FULL-WIDTH TITLE BANNER & ABSTRACT (note outer { ... } inside \twocolumn[...]) %%%
+\twocolumn[{
+\begin{@twocolumnfalse}
+    \begin{center}
+        {\normalsize\scshape\color{darkblue} \paperlabel}\\[6pt]
+        {\LARGE\bfseries \papertitle\par}\vspace{10pt}
+        {\normalsize\bfseries \paperauthors}\\[3pt]
+        {\small\color{medgray} Date: \paperdate \quad $\cdot$ \quad Status: \paperstatus}
+    \end{center}
+    \vspace{4pt}
+    \noindent\color{darkblue}\rule{\linewidth}{0.8pt}\color{black}
+    \vspace{4pt}
+    \begin{quote}
+        \small
+        \noindent\textbf{\color{darkblue}Abstract---}Concise summary of the problem statement, system architecture, methodology, and headline findings. Keep this paragraph self-contained (100--180 words).
+        \par\vspace{4pt}
+        \noindent\textbf{\color{darkblue}Keywords:} Research Engineering, Systems Architecture, LaTeX, White Paper.
+    \end{quote}
+    \vspace{2pt}
+    \noindent\color{lightgray}\rule{\linewidth}{0.5pt}\color{black}
+    \vspace{6pt}
+\end{@twocolumnfalse}
+}]
+\thispagestyle{firstpage}
+
+\section{Executive Summary}
+
+Introduce the problem context, motivation, and primary contribution. Use \cpath{/v1/example/endpoint} for paths or dotted configuration keys so narrow columns wrap cleanly at punctuation rather than mid-word.
+
+\section{Architecture \& Methodology}
+
+Reference full-width floats such as Figure~\ref{fig:arch} and Table~\ref{tab:specs}. Starred environments (\code{figure*} and \code{table*}) span both columns and are placed by LaTeX at the top of the next page.
+
+\begin{figure*}[t]
+    \centering
+    \begin{tikzpicture}[
+        box/.style={rectangle, rounded corners=3pt, draw=darkblue, fill=whitesmoke, thick, minimum width=3.4cm, minimum height=0.95cm, font=\footnotesize, align=center},
+        link/.style={-{Stealth[length=2.4mm]}, thick, color=darkblue}
+    ]
+        \node[box, fill=myblue!14] (in) {\textbf{Input Layer}\\Events / Telemetry};
+        \node[box, right=1.4cm of in] (mid) {\textbf{Processing Tier}\\Edge / Service Nodes};
+        \node[box, right=1.4cm of mid, draw=codegreen!85!black, fill=codegreen!8] (out) {\textbf{Output / Storage}\\Structured State};
+        \draw[link] (in) -- (mid);
+        \draw[link] (mid) -- (out);
+    \end{tikzpicture}
+    \caption{Example full-width TikZ architecture diagram spanning both columns.}
+    \label{fig:arch}
+\end{figure*}
+
+\begin{table*}[t]
+    \centering
+    \caption{Example Full-Width Hardware or Experimental Specification Table.}
+    \label{tab:specs}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.2}
+    \rowcolors{2}{whitesmoke}{white}
+    \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}X @{}}
+        \toprule
+        \rowcolor{myblue!14}
+        \textbf{Component} & \textbf{Specification} & \textbf{Role} \\
+        \midrule
+        \textbf{Node A} & ARMv8.2, $16\,\text{GB}$ LPDDR5 & Low-latency inference worker (\cpath{10.0.0.10:11434}) \\
+        \textbf{Node B} & ARMv8.2, $32\,\text{GB}$ LPDDR5 & Persistent storage and telemetry aggregator \\
+        \bottomrule
+    \end{tabularx}
+\end{table*}
+
+\subsection{Protocol \& Code Example}
+
+Use single-column \code{codebox} blocks for payloads and snippets (Listing~1).
+
+\begin{codebox}{Listing 1: Example JSON Request Payload}
+\begin{lstlisting}[language=json]
+POST http://10.0.0.10:11434/v1/endpoint
+Content-Type: application/json
+
+{
+  "model": "example-model:0.8b",
+  "threshold": 0.85,
+  "enabled": true
+}
+\end{lstlisting}
+\end{codebox}
+
+\section{Conclusion}
+
+Summarize outcomes, limitations, and next milestones. Calling \code{\textbackslash balance} at the end aligns both columns on the final page.
+
+\balance
+\end{document}

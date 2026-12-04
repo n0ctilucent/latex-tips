@@ -1,0 +1,53 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{preamble}
+
+\title[Bitsmasher Lab Presentation]{Presentation Title}
+\subtitle{Subtitle or Research Track}
+\author{Franklin E.~Diaz (Principal Investigator)}
+\institute{Bitsmasher Lab (\texttt{lab.bitsmasher.net}) \quad $\cdot$ \quad University of Colorado Denver (BUS~6204)}
+\date{\today}
+\titlegraphic{\includegraphics[height=0.85cm]{../../images/ucd-wide.jpg}}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+  \vspace{-0.3cm}
+  {\scriptsize\color{labMuted}\url{https://lab.bitsmasher.net} \quad $\cdot$ \quad ORCID: 0000-0003-4586-8500}
+\end{frame}
+
+\begin{frame}{Disclosures \& Institutional Affiliations}
+  \begin{itemize}
+    \setlength\itemsep{1.0em}
+    \item \textbf{Affiliation \& Funding:} Conducted by Principal Investigator Franklin E.~Diaz (Business School, Information Systems, University of Colorado Denver, BUS~6204) in collaboration with Bitsmasher Lab; independently self-funded on private on-premises laboratory equipment with no direct federal grant funds expended.
+    \item \textbf{Views Expressed:} The perspectives, architectures, and technical workflows presented are solely those of the author(s) and do not necessarily reflect the official positions or policies of the University of Colorado Denver, the National Science Foundation, or any funding agency.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Two-Column Comparison Example}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \begin{block}{\textbf{Baseline}}
+        \begin{itemize}
+          \item First baseline point.
+          \item Second baseline point.
+        \end{itemize}
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{alertblock}{\textbf{Proposed Architecture}}
+        \begin{itemize}
+          \item First improvement.
+          \item Quantified metric gain.
+        \end{itemize}
+      \end{alertblock}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[fragile]{Code \& Verification Example}
+\begin{lstlisting}[language=bash]
+# Verify live endpoint parity
+curl -sI https://lab.bitsmasher.net/.well-known/agent.json
+\end{lstlisting}
+\end{frame}
+
+\end{document}
